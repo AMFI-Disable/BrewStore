@@ -157,6 +157,10 @@ final class HomebrewManagerRefreshTests: XCTestCase {
 
         let executor = BrewStoreCommandExecutor(customHandler: mockHandler)
         let manager = HomebrewManager(executor: executor)
+        manager.packages = [BrewStorePackage(
+            id: "previous", name: "Previous", description: "", homepage: "",
+            version: "1.0", kind: .formula, isInstalled: false
+        )]
 
         manager.refresh()
 
@@ -167,6 +171,7 @@ final class HomebrewManagerRefreshTests: XCTestCase {
         }
 
         XCTAssertFalse(manager.isLoading)
+        XCTAssertEqual(manager.packages.map(\.id), ["previous"])
         XCTAssertNotNil(manager.errorMessage, "Error message must be shown when formula catalog fails")
         XCTAssertTrue(manager.errorMessage?.contains("Failed to load formula catalog") == true)
         XCTAssertTrue(manager.errorMessage?.contains("Tap Refresh to retry.") == true)

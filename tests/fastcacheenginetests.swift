@@ -76,6 +76,10 @@ final class FastCacheEngineTests: XCTestCase {
         XCTAssertEqual(header.serviceCount, 1)
         XCTAssertFalse(header.sha256.isEmpty)
 
+        let relaunched = HomebrewManager()
+        XCTAssertEqual(relaunched.lastRefreshedAt, header.timestamp)
+        XCTAssertEqual(relaunched.packages.map(\.id), ["wget"])
+
         // Freshness verification
         XCTAssertTrue(BrewStoreFastCacheEngine.isCatalogCacheFresh(prefix: nil, maxAgeSeconds: 3600))
         XCTAssertFalse(BrewStoreFastCacheEngine.isCatalogCacheFresh(prefix: nil, maxAgeSeconds: -1))

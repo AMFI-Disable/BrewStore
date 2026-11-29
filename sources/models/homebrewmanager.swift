@@ -154,6 +154,7 @@ final class HomebrewManager: ObservableObject {
         }
         if !executor.hasCustomHandler {
             if let cached = BrewStoreFastCacheEngine.loadCacheSynchronously() {
+                self.lastRefreshedAt = cached.timestamp
                 var localPackages = cached.packages
                 self.taps = cached.taps
                 self.services = cached.services
