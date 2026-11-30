@@ -5,7 +5,6 @@
 set -e
 
 VERSION="1.0.0"
-BREWSTORE_APP="/Applications/BrewStore.app"
 BREW_BIN=$(command -v brew || echo "/opt/homebrew/bin/brew")
 
 print_banner() {
@@ -284,7 +283,8 @@ EOF
 cmd_install_cli() {
   local target_dir="$HOME/.local/bin"
   local target_symlink="$target_dir/brewstore"
-  local script_abs_path="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+  local script_abs_path
+  script_abs_path=$(realpath "${BASH_SOURCE[0]}")
 
   echo -e "\033[1;34m==>\033[0m Installing brewstore CLI symlink to $target_symlink…"
   mkdir -p "$target_dir"
@@ -300,8 +300,12 @@ cmd_install_cli() {
 }
 
 cmd_launch() {
-  if [ -d "$BREWSTORE_APP" ]; then
-    open "$BREWSTORE_APP"
+  local script_path
+  script_path=$(realpath "${BASH_SOURCE[0]}")
+  if [[ "$script_path" == *.app/Contents/Resources/scripts/brewstore ]]; then
+    open "${script_path%/Contents/Resources/scripts/brewstore}"
+  elif [ -d "/Applications/BrewStore.app" ]; then
+    open "/Applications/BrewStore.app"
   else
     open -a BrewStore 2>/dev/null || open "./build/deriveddata/Build/Products/Release/BrewStore.app"
   fi

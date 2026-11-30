@@ -32,6 +32,8 @@ All notable changes, features, and architectural capabilities of BrewStore are d
 
 ### Fixed
 
+- Open the app containing the installed CLI in custom application folders. Reinstalling the CLI resolves existing symlinks. 命令行工具可打开自定义目录中的应用，重复安装时会解析已有的符号链接。
+
 - Restore the saved catalog timestamp on launch so its age stays visible before the next successful refresh. 启动时恢复已保存目录的时间戳，在下次成功刷新前仍可查看目录的数据时间。
 
 - Fixed `casks/brewstore.rb` `postflight` `system_command` syntax and updated `vercel.json` `outputDirectory` to `website/dist`.
